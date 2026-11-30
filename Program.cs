@@ -128,6 +128,128 @@
 // Console.WriteLine(FindCharacterIndex("", 'a'));
 
 
+// int FindCharacterIndex(string text, char target)
+// {
+//     int index = -1;
+
+//     for (int i = 0; i < text.Length; i++)
+//     {
+//         if (text[i] == target)
+//         {
+//             index = i;
+//             break;
+//         }
+//     }
+
+//     return index;
+// }
+// Console.WriteLine(FindCharacterIndex("banana", 'a'));
+
+
+// string sample = "  Привет, C#!  ";
+
+// string trimmed = sample.Trim();
+// string upper = sample.ToUpper();
+// string lower = sample.ToLower();
+// string replaced = sample.Replace(' ', '_');
+
+// Console.WriteLine($"Исходная: [{sample}]");
+// Console.WriteLine($"Без пробелов по краям: [{trimmed}]");
+// Console.WriteLine($"Верхний регистр: [{upper}]");
+// Console.WriteLine($"Нижний регистр: [{lower}]");
+// Console.WriteLine($"Замена пробелов: [{replaced}]");
+
+
+// string sample = "    кот     ";
+// string samp= sample.Trim();
+// Console.WriteLine($"[{samp}]");
+
+
+// int CountWords(string text)
+// {
+//     string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+//     return words.Length;
+// }
+// Console.WriteLine(CountWords("Я изучаю C#"));
+// Console.WriteLine(CountWords("  кот  дом  "));
+// Console.WriteLine(CountWords(""));
+// Console.WriteLine(CountWords("   "));
+
+
+// int CountWords(string text)
+// {
+//     string[] words = text.Split(' ',StringSplitOptions.RemoveEmptyEntries);
+//     return words.Length;
+// }
+// Console.WriteLine(CountWords(" кот  дом "));
+
+
+
+Console.Write("Введите строку: ");
+string text = Console.ReadLine() ?? "";
+Console.Write("Введите один символ для поиска: ");
+char target = Convert.ToChar(Console.ReadLine());
+Console.WriteLine($"Исходная строка {text}");
+Console.WriteLine($"Длина строки {text.Length}");
+int CountDigits(string text)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (char.IsDigit(symbol))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+int CountLetters(string text)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (char.IsLetter(symbol))
+        {
+            count++;
+        }
+    }
+
+    return count;
+
+}
+Console.WriteLine($"Цифры {CountDigits(text)}");
+Console.WriteLine($"Буквы {CountLetters(text)}");
+int CountCharacter(string text,char target)
+{
+    int index = 0;
+
+    for (int i = 0; i < text.Length; i++)
+    {
+        if (text[i] == target)
+        {
+            index ++;
+        }
+    }
+
+    return index;
+}
+Console.WriteLine($"Пробелов {CountCharacter(text,' ')}");
+
+int CountWords(string text)
+{
+    string[] words = text.Split(' ',StringSplitOptions.RemoveEmptyEntries);
+    return words.Length;
+}
+Console.WriteLine($"Слов {CountWords(text)}");
+string trimmed = text.Trim();
+Console.WriteLine($"Без пробелов по краям: [{trimmed}]");
+string upper = text.ToUpper();
+Console.WriteLine($"Верхний регистр: [{upper}]");
+string replaced = text.Replace(' ', '_');
+Console.WriteLine($"Замена пробелов: [{replaced}]");
 int FindCharacterIndex(string text, char target)
 {
     int index = -1;
@@ -143,4 +265,13 @@ int FindCharacterIndex(string text, char target)
 
     return index;
 }
-Console.WriteLine(FindCharacterIndex("banana", 'a'));
+int result = FindCharacterIndex(text, target);
+
+if (result == -1)
+{
+    Console.WriteLine("Символа нет");
+}
+else
+{
+    Console.WriteLine($"Символ найден на позиции {result}");
+}
